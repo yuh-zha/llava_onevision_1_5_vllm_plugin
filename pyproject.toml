@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-llava-onevision1-5-plugin"
+version = "0.1.0"
+description = "vLLM plugin to register LLaVA OneVision 1.5 architectures"
+requires-python = ">=3.9"
+dependencies = ["vllm"]
+
+[project.entry-points."vllm.general_plugins"]
+llava_onevision1_5 = "vllm_llava_onevision1_5_plugin:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
